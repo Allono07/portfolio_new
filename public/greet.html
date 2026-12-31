@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A New Year wish for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#070a1f;color:#fbf4e9;font-family:'DM Sans',sans-serif}
+  canvas{position:fixed;inset:0;touch-action:none}
+  #ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;
+      padding:calc(36px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom))}
+  #intro{margin:auto}
+  #intro h2{font:600 clamp(48px,13vw,110px)/1.05 'Fraunces',serif;margin:0 0 14px;overflow-wrap:anywhere}
+  #intro p{margin:0 auto 34px;font-size:18px;color:#d9d4ee}
+  h1,#intro h2{background:linear-gradient(100deg,#fff3d1,#ffc46b,#ff8e83,#fff3d1);background-size:250%;
+      -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;
+      filter:drop-shadow(0 4px 24px rgba(255,170,90,.35))}
+  @keyframes shine{to{background-position:250% 0}}
+  button{pointer-events:auto;font:600 17px 'DM Sans',sans-serif;color:#1c1230;background:#ffe2a8;border:0;border-radius:99px;padding:16px 34px;cursor:pointer}
+  #open{animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,226,168,.6)}100%{box-shadow:0 0 0 22px rgba(255,226,168,0)}}
+  #wish{flex:1;display:flex;flex-direction:column;align-items:center;width:100%}
+  h1{font:600 clamp(42px,10vw,96px)/1.08 'Fraunces',serif;margin:auto 0 0;max-width:11em;overflow-wrap:anywhere}
+  #note{margin-top:auto;padding:18px 20px;max-width:34em;background:rgba(7,10,31,.65);border-radius:20px}
+  p{margin:4px auto;line-height:1.5}
+  #from{font-weight:600;font-size:26px;color:#ffe2a8;margin-top:14px}
+  #replay{font-size:13px;padding:7px 16px;margin-top:6px}
+  #wish h1,#note>*{opacity:0;transform:translateY(14px);transition:opacity 1.2s,transform 1.2s}
+  #wish.on h1,#wish.on #note>*{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="ui">
+  <div id="intro">
+    <h2 id="hello"></h2>
+    <p>Something is waiting for you in the night sky.</p>
+    <button id="open">Open your wish</button>
+  </div>
+  <div id="wish" hidden>
+    <h1 id="title"></h1>
+    <div id="note">
+      <div id="lines"></div>
+      <p id="from">From Allen</p>
+      <p><button id="replay">Replay</button></p>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const MESSAGES = {
+  nikita: ['May 2027 make room for the things that make you feel most alive,',
+    'bring kind people a little closer, and turn your quiet hopes into bright beginnings.',
+    'Here is to a year that feels gentle, meaningful, and wonderfully yours.']
+};
+const DEFAULT = ['May the year ahead bring you new reasons to smile,',
+  'the courage to follow what matters, and a little more magic in the everyday.',
+  'Wishing you bright beginnings and beautiful surprises, wherever the year leads.'];
+
+const host = location.hostname, suffix = '.allenthomson.com';
+let raw = new URLSearchParams(location.search).get('name') ||
+  (host.endsWith(suffix) && !host.startsWith('www.') ? host.split('.')[0] : '');
+const name = raw.replace(/-+/g,' ').trim().replace(/\b\w/g, c => c.toUpperCase()) || 'Friend';
+
+const $ = id => document.getElementById(id);
+$('hello').textContent = 'Hey ' + name;
+$('title').textContent = 'Happy New Year ' + name;
+(MESSAGES[name.toLowerCase()] || DEFAULT).forEach((t,i) => {
+  const p = document.createElement('p');
+  p.textContent = t; p.style.transitionDelay = (.5 + i*.6) + 's';
+  $('lines').append(p);
+});
+const showWish = () => { $('wish').hidden = false; setTimeout(() => $('wish').classList.add('on'), 50); };
+
+function start() {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R = (a,b) => a + Math.random()*(b-a);
+  const renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  document.body.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#070a1f');
+  scene.fog = new THREE.Fog('#1b1440', 70, 190);
+  const cam = new THREE.PerspectiveCamera(55, 1, .1, 500);
+
+  const dotCanvas = document.createElement('canvas'); dotCanvas.width = dotCanvas.height = 64;
+  let g = dotCanvas.getContext('2d');
+  const grad = g.createRadialGradient(32,32,0,32,32,32);
+  grad.addColorStop(0,'#fff'); grad.addColorStop(.25,'rgba(255,255,255,.8)'); grad.addColorStop(1,'transparent');
+  g.fillStyle = grad; g.fillRect(0,0,64,64);
+  const dot = new THREE.CanvasTexture(dotCanvas);
+
+  function points(arr, color, size) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(arr,3));
+    const obj = new THREE.Points(geo, new THREE.PointsMaterial({color, size, map:dot, transparent:true,
+      depthWrite:false, blending:THREE.AdditiveBlending, fog:false}));
+    obj.frustumCulled = false;
+    scene.add(obj);
+    return obj;
+  }
+
+  const sky = new Float32Array(2400);
+  for (let i=0;i<2400;i+=3) sky.set([R(-220,220), R(5,150), R(-200,-80)], i);
+  points(sky, '#cfd6ff', 1);
+
+  // 3D city with lit windows and a mirrored reflection
+  const win = document.createElement('canvas'); win.width = 64; win.height = 128;
+  g = win.getContext('2d'); g.fillStyle = '#121334'; g.fillRect(0,0,64,128);
+  for (let y=6;y<124;y+=10) for (let x=6;x<60;x+=12)
+    if (Math.random()<.35) { g.fillStyle = Math.random()<.8 ? '#ffd58a' : '#8fd0ff'; g.fillRect(x,y,5,4); }
+  const wall = new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(win)});
+  const box = new THREE.BoxGeometry(1,1,1);
+  for (let i=0;i<150;i++) {
+    const w = R(3,7), h = R(4,18), x = R(-90,90), z = R(-55,-8);
+    for (const side of [1,-1]) {
+      const b = new THREE.Mesh(box, wall);
+      b.scale.set(w,h,w); b.position.set(x, side*h/2, z); scene.add(b);
+    }
+  }
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(500,300),
+    new THREE.MeshBasicMaterial({color:'#0a0d2a', transparent:true, opacity:.78}));
+  water.rotation.x = -Math.PI/2; scene.add(water);
+
+  let bursts = [], audio;
+  function boom() {
+    if (!audio) return;
+    const o = audio.createOscillator(), v = audio.createGain(), t = audio.currentTime;
+    o.frequency.setValueAtTime(R(90,140), t); o.frequency.exponentialRampToValueAtTime(30, t+.5);
+    v.gain.setValueAtTime(.2, t); v.gain.exponentialRampToValueAtTime(.001, t+.6);
+    o.connect(v); v.connect(audio.destination); o.start(t); o.stop(t+.6);
+  }
+  function firework(x = R(-25,25), y = R(20,42), z = R(-30,0)) {
+    const n = 260, p = new Float32Array(n*3), vel = [];
+    for (let i=0;i<n;i++) {
+      p.set([x,y,z], i*3);
+      vel.push(new THREE.Vector3().setFromSphericalCoords(R(11,14), Math.acos(R(-1,1)), R(0,Math.PI*2)));
+    }
+    const colors = ['#ffd27a','#ff8e83','#9fd8ff','#d6a8ff'];
+    bursts.push({obj:points(p, colors[Math.floor(R(0,4))], .8), vel, age:0});
+    boom();
+  }
+
+  let opened = false, t = 0, next = 0, last = 0, mx = 0, my = 0, timer;
+  function resize() {
+    renderer.setSize(innerWidth, innerHeight);
+    cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+  addEventListener('pointermove', e => { mx = e.clientX/innerWidth-.5; my = e.clientY/innerHeight-.5; });
+  renderer.domElement.addEventListener('pointerdown', () => { if (opened && !calm) firework(); });
+
+  function open() {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    opened = true; t = 0; next = 0;
+    $('intro').hidden = true; $('wish').hidden = true; $('wish').classList.remove('on');
+    clearTimeout(timer); timer = setTimeout(showWish, calm ? 0 : 1200);
+  }
+  $('open').onclick = $('replay').onclick = open;
+
+  renderer.setAnimationLoop(now => {
+    const dt = Math.min((now-last)/1000 || 0, .05); last = now; t += dt;
+    // camera glides in, then drifts so the city has depth
+    const zoom = calm || !opened ? 0 : Math.max(0, 1-t/3.5)**3;
+    const sway = calm ? 0 : Math.sin(now/5000)*5 + mx*10;
+    cam.position.set(sway, 14 - (calm ? 0 : my*6) + zoom*25, 60 + zoom*50);
+    cam.lookAt(0, 14, 0);
+    if (!calm && t > next) { firework(); next = t + (opened ? R(.6,1.4) : R(2,3.5)); }
+    bursts = bursts.filter(b => {
+      b.age += dt;
+      const a = b.obj.geometry.attributes.position;
+      b.vel.forEach((v,i) => {
+        v.multiplyScalar(Math.exp(-dt*1.4)); v.y -= 5*dt;
+        a.setXYZ(i, a.getX(i)+v.x*dt, a.getY(i)+v.y*dt, a.getZ(i)+v.z*dt);
+      });
+      a.needsUpdate = true;
+      b.obj.material.opacity = Math.max(0, 1-b.age/2.4);
+      if (b.age < 2.4) return true;
+      scene.remove(b.obj); b.obj.geometry.dispose(); b.obj.material.dispose();
+      return false;
+    });
+    renderer.render(scene, cam);
+  });
+}
+
+try { start(); }
+catch (e) { // no WebGL or the library did not load: still show the wish
+  $('open').onclick = () => { $('intro').hidden = true; showWish(); };
+  $('replay').hidden = true;
+}
+</script>
+</body>
+</html>
