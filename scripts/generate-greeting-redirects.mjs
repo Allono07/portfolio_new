@@ -58,7 +58,7 @@ for (const row of rows) {
   if (slug === 'nikita') {
     redirects.push('nikita.allenthomson.com/* / 200!');
   } else {
-    redirects.push(`allenthomson.com/newyear=${slug} /newyear=${encodeURIComponent(name)} 200`);
+    redirects.push(`allenthomson.com/newyear=${slug} /index.html 200`);
   }
 }
 

@@ -18,6 +18,18 @@ const AboutPage = lazy(() => import('./pages/AboutPage.js'));
 const ContactPage = lazy(() => import('./pages/ContactPage.js'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.js'));
 const NewYearWishPage = lazy(() => import('./pages/NewYearWish/NewYearWishPage.jsx'));
+const CityWishPage = lazy(() => import('./pages/NewYearWish/CityWishPage.jsx'));
+
+function ClassicNewYearWish() {
+  const { pathname, search } = useLocation();
+  const queryName = new URLSearchParams(search).get('name');
+  const pathName = pathname.slice('/newyear='.length);
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <CityWishPage rawName={queryName || pathName} />
+    </Suspense>
+  );
+}
 
 // Loading fallback component
 function PageFallback() {
@@ -43,6 +55,7 @@ function getScreenName(pathname) {
     case '/contact':
       return 'Contact';
     default:
+      if (pathname.startsWith('/newyear=')) return 'NewYearWish';
       if (pathname.startsWith('/blog/')) return 'BlogPost';
       if (pathname.startsWith('/forum/')) return 'ForumTopic';
       return 'Unknown';
@@ -74,10 +87,13 @@ export default function App() {
     }
   }, [location.pathname]);
 
+  if (location.pathname.startsWith('/newyear=')) {
+    return <ClassicNewYearWish />;
+  }
+
   return (
     <Routes>
       <Route path="/" element={location.hostname === 'nikita.allenthomson.com' ? <Suspense fallback={<PageFallback />}><NewYearWishPage /></Suspense> : <Suspense fallback={<PageFallback />}><HomePage /></Suspense>} />
-      <Route path="/newyear=:name" element={<Suspense fallback={<PageFallback />}><NewYearWishPage /></Suspense>} />
       <Route path="shop" element={<Suspense fallback={<PageFallback />}><ShopPage /></Suspense>} />
       <Route path="shop/oxford" element={<Suspense fallback={<PageFallback />}><ShopPage /></Suspense>} />
       <Route path="instagram" element={<Suspense fallback={<PageFallback />}><OrbitReel /></Suspense>} />

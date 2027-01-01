@@ -4,47 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A New Year wish for you</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#070a1f;color:#fbf4e9;font-family:'DM Sans',sans-serif}
-  canvas{position:fixed;inset:0;touch-action:none}
-  #ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;
-      padding:calc(36px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom))}
-  #intro{margin:auto}
-  #intro h2{font:600 clamp(48px,13vw,110px)/1.05 'Fraunces',serif;margin:0 0 14px;overflow-wrap:anywhere}
-  #intro p{margin:0 auto 34px;font-size:18px;color:#d9d4ee}
-  h1,#intro h2{background:linear-gradient(100deg,#fff3d1,#ffc46b,#ff8e83,#fff3d1);background-size:250%;
-      -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;
-      filter:drop-shadow(0 4px 24px rgba(255,170,90,.35))}
-  @keyframes shine{to{background-position:250% 0}}
-  button{pointer-events:auto;font:600 17px 'DM Sans',sans-serif;color:#1c1230;background:#ffe2a8;border:0;border-radius:99px;padding:16px 34px;cursor:pointer}
-  #open{animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,226,168,.6)}100%{box-shadow:0 0 0 22px rgba(255,226,168,0)}}
-  #wish{flex:1;display:flex;flex-direction:column;align-items:center;width:100%}
-  h1{font:600 clamp(42px,10vw,96px)/1.08 'Fraunces',serif;margin:auto 0 0;max-width:11em;overflow-wrap:anywhere}
-  #note{margin-top:auto;padding:18px 20px;max-width:34em;background:rgba(7,10,31,.65);border-radius:20px}
-  p{margin:4px auto;line-height:1.5}
-  #from{font-weight:600;font-size:26px;color:#ffe2a8;margin-top:14px}
-  #replay{font-size:13px;padding:7px 16px;margin-top:6px}
-  #wish h1,#note>*{opacity:0;transform:translateY(14px);transition:opacity 1.2s,transform 1.2s}
-  #wish.on h1,#wish.on #note>*{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg,#040811 0%,#091322 65%,#162338 100%);color:#fff;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+  canvas{position:fixed;inset:0;touch-action:none;cursor:pointer}
+  #ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;pointer-events:none;
+      padding:max(20px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+  #intro{margin:auto;width:min(100%,34rem);padding:32px 26px;border-radius:22px;background:rgba(6,10,19,.2);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);box-shadow:0 12px 40px rgba(0,0,0,.28);pointer-events:auto}
+  .eyebrow{margin:0;color:#ffe08c;text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.95),0 3px 16px rgba(0,0,0,.85)}
+  #intro h2{font-family:'Iowan Old Style',Palatino,Georgia,serif;font-weight:600;font-size:clamp(40px,8.5vw,72px);line-height:1.08;margin:8px 0 12px;color:#fff9ed;overflow-wrap:anywhere;text-shadow:0 2px 10px rgba(0,0,0,.94),0 6px 28px rgba(0,0,0,.8)}
+  #intro p{margin:0 auto 26px;font-size:17px;line-height:1.55;color:#f3f6fc;max-width:36ch;text-shadow:0 1px 4px rgba(0,0,0,.95),0 3px 16px rgba(0,0,0,.85)}
+  button{pointer-events:auto;font:700 16px ui-sans-serif,system-ui,sans-serif;color:#130e20;background:linear-gradient(135deg,#ffe8b3,#ffc46b);border:1px solid rgba(255,244,212,.75);border-radius:999px;padding:14px 32px;cursor:pointer;box-shadow:0 10px 28px rgba(255,198,108,.35)}
+  #wish{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px}
+  #wish-head{margin:auto 0 0;max-width:48rem}
+  #title{font-family:'Iowan Old Style',Palatino,Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,68px);line-height:1.09;margin:6px 0 0;color:#ffecba;overflow-wrap:anywhere;text-shadow:0 2px 10px rgba(0,0,0,.94),0 6px 28px rgba(0,0,0,.8)}
+  #note{pointer-events:auto;padding:20px 28px;width:min(100%,36rem);background:rgba(6,10,19,.2);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+  #note p{margin:8px auto;line-height:1.62;color:#fff;font-size:16px;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.95),0 3px 16px rgba(0,0,0,.85)}
+  #from{font-family:'Iowan Old Style',Palatino,Georgia,serif;font-style:italic;font-weight:600;font-size:22px;color:#ffecba;margin-top:14px;text-shadow:0 1px 4px rgba(0,0,0,.95),0 3px 16px rgba(0,0,0,.85)}
+  #replay{font-size:14px;padding:8px 22px;margin-top:12px;background:rgba(6,10,19,.36);backdrop-filter:blur(6px);color:#ffecba;border:1px solid rgba(255,224,158,.45);box-shadow:none;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+  #wish-head,#note,#note p,#from,#replay{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+  #wish.on #wish-head,#wish.on #note,#wish.on #note p,#wish.on #from,#wish.on #replay{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){#wish-head,#note,#note p,#from,#replay{transition:none;transform:none}}
   [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div id="ui">
   <div id="intro">
+    <p class="eyebrow">New Year 2027</p>
     <h2 id="hello"></h2>
-    <p>Something is waiting for you in the night sky.</p>
-    <button id="open">Open your wish</button>
+    <p></p>
+    <button id="open" type="button">Open your wish</button>
   </div>
   <div id="wish" hidden>
-    <h1 id="title"></h1>
+    <div id="wish-head">
+      <p class="eyebrow">New Year 2027</p>
+      <h1 id="title"></h1>
+    </div>
     <div id="note">
       <div id="lines"></div>
       <p id="from">From Allen</p>
-      <p><button id="replay">Replay</button></p>
+      <p><button id="replay" type="button">Replay</button></p>
     </div>
   </div>
 </div>
@@ -57,136 +56,217 @@ const MESSAGES = {
 };
 const DEFAULT = ['May the year ahead bring you new reasons to smile,',
   'the courage to follow what matters, and a little more magic in the everyday.',
-  'Wishing you bright beginnings and beautiful surprises, wherever the year leads.'];
+  'Wishing you bright beginnings and unforgettable moments, wherever 2027 leads.'];
 
 const pathName = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '');
-let raw = new URLSearchParams(location.search).get('name') ||
+const raw = new URLSearchParams(location.search).get('name') ||
   (pathName && pathName !== 'greet.html' ? pathName : '');
 const name = raw.replace(/-+/g,' ').trim().replace(/\b\w/g, c => c.toUpperCase()) || 'Friend';
 
 const $ = id => document.getElementById(id);
 $('hello').textContent = 'Hey ' + name;
-$('title').textContent = 'Happy New Year ' + name;
+$('title').textContent = 'Happy New Year, ' + name;
 (MESSAGES[name.toLowerCase()] || DEFAULT).forEach((t,i) => {
   const p = document.createElement('p');
-  p.textContent = t; p.style.transitionDelay = (.5 + i*.6) + 's';
+  p.textContent = t; p.style.transitionDelay = (.25 + i*.4) + 's';
   $('lines').append(p);
 });
-const showWish = () => { $('wish').hidden = false; setTimeout(() => $('wish').classList.add('on'), 50); };
+const showWish = () => { $('wish').hidden = false; setTimeout(() => $('wish').classList.add('on'), 40); };
 
 function start() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const R = (a,b) => a + Math.random()*(b-a);
+  const pick = arr => arr[Math.floor(Math.random()*arr.length)];
   const renderer = new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
   document.body.prepend(renderer.domElement);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#070a1f');
-  scene.fog = new THREE.Fog('#1b1440', 70, 190);
-  const cam = new THREE.PerspectiveCamera(55, 1, .1, 500);
+  scene.background = new THREE.Color('#091322');
+  scene.fog = new THREE.FogExp2('#0e192b', .0042);
+  const cam = new THREE.PerspectiveCamera(48, 1, .2, 650);
 
   const dotCanvas = document.createElement('canvas'); dotCanvas.width = dotCanvas.height = 64;
-  let g = dotCanvas.getContext('2d');
+  const g = dotCanvas.getContext('2d');
   const grad = g.createRadialGradient(32,32,0,32,32,32);
-  grad.addColorStop(0,'#fff'); grad.addColorStop(.25,'rgba(255,255,255,.8)'); grad.addColorStop(1,'transparent');
+  grad.addColorStop(0,'#fff'); grad.addColorStop(.25,'rgba(255,255,255,.9)'); grad.addColorStop(1,'transparent');
   g.fillStyle = grad; g.fillRect(0,0,64,64);
   const dot = new THREE.CanvasTexture(dotCanvas);
 
-  function points(arr, color, size) {
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(arr,3));
-    const obj = new THREE.Points(geo, new THREE.PointsMaterial({color, size, map:dot, transparent:true,
-      depthWrite:false, blending:THREE.AdditiveBlending, fog:false}));
-    obj.frustumCulled = false;
-    scene.add(obj);
-    return obj;
-  }
-
-  const sky = new Float32Array(2400);
-  for (let i=0;i<2400;i+=3) sky.set([R(-220,220), R(5,150), R(-200,-80)], i);
-  points(sky, '#cfd6ff', 1);
-
-  // 3D city with lit windows and a mirrored reflection
-  const win = document.createElement('canvas'); win.width = 64; win.height = 128;
-  g = win.getContext('2d'); g.fillStyle = '#121334'; g.fillRect(0,0,64,128);
-  for (let y=6;y<124;y+=10) for (let x=6;x<60;x+=12)
-    if (Math.random()<.35) { g.fillStyle = Math.random()<.8 ? '#ffd58a' : '#8fd0ff'; g.fillRect(x,y,5,4); }
-  const wall = new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(win)});
-  const box = new THREE.BoxGeometry(1,1,1);
-  for (let i=0;i<150;i++) {
-    const w = R(3,7), h = R(4,18), x = R(-90,90), z = R(-55,-8);
-    for (const side of [1,-1]) {
-      const b = new THREE.Mesh(box, wall);
-      b.scale.set(w,h,w); b.position.set(x, side*h/2, z); scene.add(b);
+  function makeFacade(variant) {
+    const c = document.createElement('canvas'), e = document.createElement('canvas');
+    c.width = e.width = 512; c.height = e.height = 1024;
+    const cx = c.getContext('2d'), ex = e.getContext('2d');
+    cx.fillStyle = ['#121822','#161b24','#1b1d24'][variant % 3]; cx.fillRect(0,0,512,1024);
+    ex.fillStyle = '#000'; ex.fillRect(0,0,512,1024);
+    const cols = variant===2 ? 14 : 24, rows = 50, cw = 512/cols, rh = 1024/rows;
+    const tones = ['#fff8e8','#ffd27d','#ffab5e','#d6ecff'];
+    for (let r=0; r<rows; r++) {
+      cx.fillStyle = '#0a0e14'; cx.fillRect(0, r*rh, 512, 5);
+      const bias = r>45 ? .7 : R(.18,.62);
+      let lit = false, tone = pick(tones);
+      for (let col=0; col<cols; col++) {
+        if (col % 3 === 0) { lit = Math.random() < bias; tone = pick(tones); }
+        const wx = col*cw+3, wy = r*rh+6, ww = cw-6, wh = rh-8;
+        cx.fillStyle = '#1a2433'; cx.fillRect(wx, wy, ww, wh);
+        if (lit || Math.random() < .08) {
+          ex.fillStyle = lit ? tone : pick(tones);
+          ex.globalAlpha = lit ? R(.55,1) : R(.35,.7);
+          ex.fillRect(wx, wy, ww, wh); ex.globalAlpha = 1;
+        }
+      }
     }
+    return new THREE.MeshStandardMaterial({
+      map: new THREE.CanvasTexture(c),
+      emissiveMap: new THREE.CanvasTexture(e),
+      emissive: new THREE.Color('#ffffff'),
+      emissiveIntensity: 1.55,
+      roughness: .5, metalness: .45
+    });
   }
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(500,300),
-    new THREE.MeshBasicMaterial({color:'#0a0d2a', transparent:true, opacity:.78}));
-  water.rotation.x = -Math.PI/2; scene.add(water);
 
-  let bursts = [], audio;
+  function makeSign(text, color, glow) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 96;
+    const cx = c.getContext('2d');
+    cx.font = '800 52px ui-sans-serif,system-ui,sans-serif';
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.shadowColor = glow; cx.shadowBlur = 22; cx.fillStyle = color;
+    cx.fillText(text, 128, 48);
+    return new THREE.CanvasTexture(c);
+  }
+
+  const skyArr = new Float32Array(1800);
+  for (let i=0;i<1800;i+=3) skyArr.set([R(-220,220), R(24,170), R(-220,-80)], i);
+  const skyGeo = new THREE.BufferGeometry(); skyGeo.setAttribute('position', new THREE.BufferAttribute(skyArr,3));
+  scene.add(new THREE.Points(skyGeo, new THREE.PointsMaterial({color:'#dce8ff', size:1.15, map:dot, transparent:true, opacity:.72, depthWrite:false, blending:THREE.AdditiveBlending, fog:false})));
+
+  scene.add(new THREE.HemisphereLight('#8fb2e8', '#151c29', 1.1));
+  const key = new THREE.DirectionalLight('#d7e6ff', 1.2); key.position.set(-45,78,38); scene.add(key);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(600,320), new THREE.MeshStandardMaterial({color:'#090e17', roughness:.9}));
+  ground.rotation.x = -Math.PI/2; scene.add(ground);
+
+  const facadeMats = [0,1,2].map(makeFacade);
+  const steel = new THREE.MeshStandardMaterial({color:'#111620', roughness:.45, metalness:.65});
+  const signTex = [makeSign('2027','#8de4ff','#38bdf8'), makeSign('DELTA','#a5b4fc','#6366f1'), makeSign('LUX','#f0abfc','#d946ef'), makeSign('HOTEL','#fde68a','#f59e0b')];
+  const box = new THREE.BoxGeometry(1,1,1);
+  const red = new THREE.MeshBasicMaterial({color:'#ff3b4e'});
+
+  function addTower(x, z, w, d, h, deco, sIdx) {
+    const gr = new THREE.Group(); gr.position.set(x,0,z);
+    const mat = pick(facadeMats);
+    if (deco) {
+      const b = new THREE.Mesh(box, mat); b.scale.set(w, h*.58, d); b.position.y = h*.29; gr.add(b);
+      const t1 = new THREE.Mesh(box, mat); t1.scale.set(w*.72, h*.22, d*.72); t1.position.y = h*.69; gr.add(t1);
+      const t2 = new THREE.Mesh(box, mat); t2.scale.set(w*.44, h*.14, d*.44); t2.position.y = h*.87; gr.add(t2);
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(.05,.28,h*.22,8), steel); sp.position.y = h*1.05; gr.add(sp);
+      const dotR = new THREE.Mesh(new THREE.SphereGeometry(.22,8,8), red); dotR.position.y = h*1.16; gr.add(dotR);
+    } else {
+      const b = new THREE.Mesh(box, mat); b.scale.set(w, h, d); b.position.y = h/2; gr.add(b);
+      const p = new THREE.Mesh(box, steel); p.scale.set(w*1.02, 2.2, d*1.02); p.position.y = h+1.1; gr.add(p);
+      [[-w*.45,-d*.45],[w*.45,-d*.45],[-w*.45,d*.45],[w*.45,d*.45]].forEach(([cx,cz]) => {
+        const dotR = new THREE.Mesh(new THREE.SphereGeometry(.18,6,6), red); dotR.position.set(cx, h+2.3, cz); gr.add(dotR);
+      });
+      if (sIdx !== null) {
+        const s = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w*.85,7),2.6), new THREE.MeshBasicMaterial({map:signTex[sIdx%signTex.length], transparent:true, depthWrite:false, fog:false}));
+        s.position.set(0, h+1.2, d*.515); gr.add(s);
+      }
+    }
+    scene.add(gr);
+  }
+
+  [[-56,-26,9.2,8.5,42,false,0],[-41,-32,8.2,8.2,52,false,null],[-16,-28,11.4,9.2,48,false,2],[6,-34,10.6,9.2,58,false,1],[28,-26,11.2,10.8,64,true,null],[47,-20,10.5,9,38,false,3]].forEach(args => addTower(...args));
+  for (let row=0; row<4; row++) for (let i=0; i<20; i++) {
+    const x = -108 + i*11.4 + R(-2,2), z = -6 - row*22 + R(-3,3);
+    if (Math.abs(x)<52 && z>-40 && z<-10 && row===1) continue;
+    addTower(x, z, R(6.2,10.4), R(6.2,10.4), R(row===0?16:26, row===0?29:52), false, null);
+  }
+
+  let audio;
   function boom() {
     if (!audio) return;
     const o = audio.createOscillator(), v = audio.createGain(), t = audio.currentTime;
-    o.frequency.setValueAtTime(R(90,140), t); o.frequency.exponentialRampToValueAtTime(30, t+.5);
-    v.gain.setValueAtTime(.2, t); v.gain.exponentialRampToValueAtTime(.001, t+.6);
+    o.frequency.setValueAtTime(R(95,130), t); o.frequency.exponentialRampToValueAtTime(30, t+.5);
+    v.gain.setValueAtTime(.1, t); v.gain.exponentialRampToValueAtTime(.001, t+.58);
     o.connect(v); v.connect(audio.destination); o.start(t); o.stop(t+.6);
   }
-  function firework(x = R(-25,25), y = R(20,42), z = R(-30,0)) {
-    const n = 260, p = new Float32Array(n*3), vel = [];
+  let bursts = [], rockets = [];
+  function spawnBurst(tx, ty, tz) {
+    const n = 270, p = new Float32Array(n*3), vel = [];
     for (let i=0;i<n;i++) {
-      p.set([x,y,z], i*3);
-      vel.push(new THREE.Vector3().setFromSphericalCoords(R(11,14), Math.acos(R(-1,1)), R(0,Math.PI*2)));
+      p.set([tx,ty,tz], i*3);
+      vel.push(new THREE.Vector3().setFromSphericalCoords(R(11,19), Math.acos(R(-1,1)), R(0,Math.PI*2)));
     }
-    const colors = ['#ffd27a','#ff8e83','#9fd8ff','#d6a8ff'];
-    bursts.push({obj:points(p, colors[Math.floor(R(0,4))], .8), vel, age:0});
-    boom();
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p,3));
+    const color = pick(['#ffe082','#ff88aa','#7ce8ff','#b8ffca']);
+    const obj = new THREE.Points(geo, new THREE.PointsMaterial({color, size:1.25, map:dot, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
+    obj.frustumCulled = false; scene.add(obj);
+    bursts.push({obj, vel, age:0}); boom();
+  }
+  function launch(tx=R(-48,48), ty=R(46,70), tz=R(-56,-24)) {
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(30),3));
+    const mesh = new THREE.Points(geo, new THREE.PointsMaterial({color:'#ffe082', size:.95, map:dot, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
+    mesh.frustumCulled = false; scene.add(mesh);
+    rockets.push({mesh, sx:tx+R(-4,4), tx, ty, tz, p:0, dur:R(.62,.94)});
   }
 
-  let opened = false, t = 0, next = 0, last = 0, mx = 0, my = 0, timer;
+  let opened = false, t = 0, next = 0, last = performance.now(), mx = 0, my = 0, timer;
   function resize() {
     renderer.setSize(innerWidth, innerHeight);
     cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix();
   }
   addEventListener('resize', resize); resize();
   addEventListener('pointermove', e => { mx = e.clientX/innerWidth-.5; my = e.clientY/innerHeight-.5; });
-  renderer.domElement.addEventListener('pointerdown', () => { if (opened && !calm) firework(); });
+  renderer.domElement.addEventListener('pointerdown', () => { if (!calm && opened) launch(); });
 
   function open() {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
     opened = true; t = 0; next = 0;
     $('intro').hidden = true; $('wish').hidden = true; $('wish').classList.remove('on');
-    clearTimeout(timer); timer = setTimeout(showWish, calm ? 0 : 1200);
+    clearTimeout(timer); timer = setTimeout(showWish, calm ? 0 : 850);
+    if (!calm) { launch(-22, 58, -42); launch(18, 62, -40); }
   }
   $('open').onclick = $('replay').onclick = open;
 
   renderer.setAnimationLoop(now => {
-    const dt = Math.min((now-last)/1000 || 0, .05); last = now; t += dt;
-    // camera glides in, then drifts so the city has depth
-    const zoom = calm || !opened ? 0 : Math.max(0, 1-t/3.5)**3;
-    const sway = calm ? 0 : Math.sin(now/5000)*5 + mx*10;
-    cam.position.set(sway, 14 - (calm ? 0 : my*6) + zoom*25, 60 + zoom*50);
-    cam.lookAt(0, 14, 0);
-    if (!calm && t > next) { firework(); next = t + (opened ? R(.6,1.4) : R(2,3.5)); }
-    bursts = bursts.filter(b => {
-      b.age += dt;
-      const a = b.obj.geometry.attributes.position;
-      b.vel.forEach((v,i) => {
-        v.multiplyScalar(Math.exp(-dt*1.4)); v.y -= 5*dt;
-        a.setXYZ(i, a.getX(i)+v.x*dt, a.getY(i)+v.y*dt, a.getZ(i)+v.z*dt);
+    const dt = Math.min((now-last)/1000 || 0, .05); last = now;
+    if (!calm) {
+      t += dt;
+      const zoom = !opened ? 0 : Math.max(0, 1-t/3)**3;
+      const sway = Math.sin(now/5200)*4.5 + mx*8;
+      cam.position.set(sway, 22 - my*4 + zoom*18, 64 + zoom*38);
+      cam.lookAt(0, 28, -28);
+      if (t > next) { launch(); next = t + (opened ? R(.75,1.45) : R(1.8,3.0)); }
+      rockets = rockets.filter(r => {
+        r.p += dt/r.dur;
+        const ease = 1 - (1 - Math.min(r.p,1))**2;
+        const x = THREE.MathUtils.lerp(r.sx, r.tx, ease), y = THREE.MathUtils.lerp(12, r.ty, ease);
+        const a = r.mesh.geometry.attributes.position;
+        for (let i=a.count-1; i>0; i--) a.setXYZ(i, a.getX(i-1), a.getY(i-1), a.getZ(i-1));
+        a.setXYZ(0, x, y, r.tz); a.needsUpdate = true;
+        if (r.p < 1) return true;
+        scene.remove(r.mesh); r.mesh.geometry.dispose(); r.mesh.material.dispose();
+        spawnBurst(r.tx, r.ty, r.tz); return false;
       });
-      a.needsUpdate = true;
-      b.obj.material.opacity = Math.max(0, 1-b.age/2.4);
-      if (b.age < 2.4) return true;
-      scene.remove(b.obj); b.obj.geometry.dispose(); b.obj.material.dispose();
-      return false;
-    });
+      bursts = bursts.filter(b => {
+        b.age += dt;
+        const a = b.obj.geometry.attributes.position;
+        b.vel.forEach((v,i) => { v.multiplyScalar(Math.exp(-dt*1.45)); v.y -= 4.4*dt; a.setXYZ(i, a.getX(i)+v.x*dt, a.getY(i)+v.y*dt, a.getZ(i)+v.z*dt); });
+        a.needsUpdate = true; b.obj.material.opacity = Math.max(0, 1-b.age/2.3);
+        if (b.age < 2.3) return true;
+        scene.remove(b.obj); b.obj.geometry.dispose(); b.obj.material.dispose(); return false;
+      });
+    } else {
+      cam.position.set(0, 22, 64);
+      cam.lookAt(0, 28, -28);
+    }
     renderer.render(scene, cam);
   });
 }
 
 try { start(); }
-catch (e) { // no WebGL or the library did not load: still show the wish
+catch (e) {
   $('open').onclick = () => { $('intro').hidden = true; showWish(); };
   $('replay').hidden = true;
 }
