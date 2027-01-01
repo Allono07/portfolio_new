@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import useReducedMotion from '../../hooks/useReducedMotion.js';
 import { WISH_YEAR, formatRecipientName, getWishLines } from './wishMessages.js';
+import { applyWishMetadata } from './wishMetadata.js';
 import './cityWish.css';
 
 const FIREWORK_PALETTES = [
@@ -283,7 +284,7 @@ export default function CityWishPage({ rawName }) {
   openedRef.current = opened;
 
   useEffect(() => {
-    document.title = `Happy New Year ${WISH_YEAR} — ${displayName}`;
+    applyWishMetadata({ name: displayName, year: WISH_YEAR, romantic: false });
   }, [displayName]);
 
   useEffect(() => {

@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A New Year wish for you</title>
+<title>Happy New Year 2027 — From Allen</title>
+<meta name="description" content="Happy New Year 2027 from Allen. Wishing you bright beginnings and a wonderful year ahead.">
+<meta property="og:title" content="Happy New Year 2027 — From Allen">
+<meta property="og:description" content="Happy New Year 2027 from Allen. Wishing you bright beginnings and a wonderful year ahead.">
+<meta name="theme-color" content="#091322">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg,#040811 0%,#091322 65%,#162338 100%);color:#fff;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
   canvas{position:fixed;inset:0;touch-action:none;cursor:pointer}
@@ -64,6 +68,7 @@ const raw = new URLSearchParams(location.search).get('name') ||
 const name = raw.replace(/-+/g,' ').trim().replace(/\b\w/g, c => c.toUpperCase()) || 'Friend';
 
 const $ = id => document.getElementById(id);
+document.title = `Hey ${name}, Happy New Year 2027 — From Allen`;
 $('hello').textContent = 'Hey ' + name;
 $('title').textContent = 'Happy New Year, ' + name;
 (MESSAGES[name.toLowerCase()] || DEFAULT).forEach((t,i) => {

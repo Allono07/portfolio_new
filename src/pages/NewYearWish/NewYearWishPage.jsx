@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { wishData } from './wishData.js';
+import { applyWishMetadata } from './wishMetadata.js';
 import useReducedMotion from '../../hooks/useReducedMotion.js';
 import './newYearWish.css';
 
@@ -386,7 +387,7 @@ export default function NewYearWishPage() {
   const [burstSignal, setBurstSignal] = useState({ id: 0, x: null, y: null, grand: false });
 
   useEffect(() => {
-    document.title = `Happy New Year ${wishData.year}, ${displayName}`;
+    applyWishMetadata({ name: displayName, year: wishData.year, romantic: true });
   }, [displayName]);
 
   useEffect(() => {
