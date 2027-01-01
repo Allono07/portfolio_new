@@ -56,9 +56,9 @@ for (const row of rows) {
   seen.add(slug);
 
   if (slug === 'nikita') {
-    redirects.push('nikita.allenthomson.com/* / 200!');
+    redirects.push('https://nikita.allenthomson.com/* /index.html 200');
   } else {
-    redirects.push(`allenthomson.com/newyear=${slug} /index.html 200`);
+    redirects.push(`https://allenthomson.com/newyear=${slug} /index.html 200`);
   }
 }
 

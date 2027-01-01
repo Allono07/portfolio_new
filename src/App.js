@@ -87,13 +87,25 @@ export default function App() {
     }
   }, [location.pathname]);
 
+  const isNikitaHost =
+    typeof window !== 'undefined' &&
+    window.location.hostname.toLowerCase() === 'nikita.allenthomson.com';
+
+  if (isNikitaHost) {
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <NewYearWishPage />
+      </Suspense>
+    );
+  }
+
   if (location.pathname.startsWith('/newyear=')) {
     return <ClassicNewYearWish />;
   }
 
   return (
     <Routes>
-      <Route path="/" element={location.hostname === 'nikita.allenthomson.com' ? <Suspense fallback={<PageFallback />}><NewYearWishPage /></Suspense> : <Suspense fallback={<PageFallback />}><HomePage /></Suspense>} />
+      <Route path="/" element={<Suspense fallback={<PageFallback />}><HomePage /></Suspense>} />
       <Route path="shop" element={<Suspense fallback={<PageFallback />}><ShopPage /></Suspense>} />
       <Route path="shop/oxford" element={<Suspense fallback={<PageFallback />}><ShopPage /></Suspense>} />
       <Route path="instagram" element={<Suspense fallback={<PageFallback />}><OrbitReel /></Suspense>} />
