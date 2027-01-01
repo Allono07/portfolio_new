@@ -39,6 +39,10 @@ function slugify(name) {
     .replace(/^-+|-+$/g, '');
 }
 
+function titleSlugify(slug) {
+  return slug.replace(/\b[a-z]/g, (char) => char.toUpperCase());
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -48,19 +52,15 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
-function buildGreetingHtml(templateHtml, { name, slug, romantic }) {
+function buildGreetingHtml(templateHtml, { name, romantic }) {
   const { title, description, themeColor } = buildWishMetadata({
     name,
     year: WISH_YEAR,
     romantic,
   });
-  const url = romantic
-    ? 'https://nikita.allenthomson.com/'
-    : `https://allenthomson.com/newyear=${slug}`;
 
   const safeTitle = escapeHtml(title);
   const safeDescription = escapeHtml(description);
-  const safeUrl = escapeHtml(url);
   const safeThemeColor = escapeHtml(themeColor);
 
   const socialMeta = [
@@ -68,7 +68,6 @@ function buildGreetingHtml(templateHtml, { name, slug, romantic }) {
     `    <meta property="og:site_name" content="Happy New Year ${WISH_YEAR} — From Allen" />`,
     `    <meta property="og:title" content="${safeTitle}" />`,
     `    <meta property="og:description" content="${safeDescription}" />`,
-    `    <meta property="og:url" content="${safeUrl}" />`,
     `    <meta name="twitter:card" content="summary" />`,
     `    <meta name="twitter:title" content="${safeTitle}" />`,
     `    <meta name="twitter:description" content="${safeDescription}" />`,
@@ -96,7 +95,14 @@ await mkdir(greetingsDirUrl, { recursive: true });
 const seen = new Set();
 const hostRedirects = [];
 const pathRedirects = [];
+const seenPaths = new Set();
 let generatedCount = 0;
+
+const addPathRedirect = (pathSegment, targetFile) => {
+  if (!pathSegment || seenPaths.has(pathSegment)) return;
+  seenPaths.add(pathSegment);
+  pathRedirects.push(`/newyear=${pathSegment} /greetings/${targetFile} 200`);
+};
 
 for (const row of rows) {
   const name = row[nameIndex]?.trim();
@@ -108,8 +114,9 @@ for (const row of rows) {
   seen.add(slug);
 
   const romantic = slug === 'nikita';
-  const html = buildGreetingHtml(templateHtml, { name, slug, romantic });
-  await writeFile(new URL(`${slug}.html`, greetingsDirUrl), html);
+  const html = buildGreetingHtml(templateHtml, { name, romantic });
+  const fileName = `${slug}.html`;
+  await writeFile(new URL(fileName, greetingsDirUrl), html);
   generatedCount += 1;
 
   if (romantic) {
@@ -118,9 +125,19 @@ for (const row of rows) {
       'https://nikita.allenthomson.com/* /greetings/nikita.html 200'
     );
   } else {
-    pathRedirects.push(`/newyear=${slug} /greetings/${slug}.html 200`);
+    addPathRedirect(slug, fileName);
+    addPathRedirect(titleSlugify(slug), fileName);
+    addPathRedirect(slug.toUpperCase(), fileName);
+    const trimmed = name.replace(/\s+/g, ' ');
+    addPathRedirect(encodeURIComponent(trimmed), fileName);
+    addPathRedirect(encodeURIComponent(trimmed.toLowerCase()), fileName);
   }
 }
+
+// Fallback greeting metadata for any unlisted /newyear=<name> URL
+const fallbackHtml = buildGreetingHtml(templateHtml, { name: 'Friend', romantic: false });
+await writeFile(new URL('friend.html', greetingsDirUrl), fallbackHtml);
+generatedCount += 1;
 
 await mkdir(new URL('../dist', import.meta.url), { recursive: true });
 await writeFile(
@@ -129,9 +146,10 @@ await writeFile(
     '# Generated greeting pages & redirects from greetings.csv; sent is ignored.',
     ...hostRedirects,
     ...pathRedirects,
+    '/newyear=* /greetings/friend.html 200',
     '/* /index.html 200',
     '',
   ].join('\n')
 );
 
-console.log(`Generated ${generatedCount} greeting page(s) and redirect(s) in dist/`);
+console.log(`Generated ${generatedCount} greeting page(s) and ${pathRedirects.length} path redirect(s) in dist/`);
