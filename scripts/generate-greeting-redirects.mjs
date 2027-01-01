@@ -55,7 +55,11 @@ for (const row of rows) {
   if (seen.has(slug)) throw new Error(`Duplicate greeting route: /${slug}`);
   seen.add(slug);
 
-  redirects.push(`${slug}.allenthomson.com/* /newyear 200!`);
+  if (slug === 'nikita') {
+    redirects.push('nikita.allenthomson.com/* / 200!');
+  } else {
+    redirects.push(`allenthomson.com/newyear=${slug} /newyear=${encodeURIComponent(name)} 200`);
+  }
 }
 
 await mkdir(new URL('../dist', import.meta.url), { recursive: true });

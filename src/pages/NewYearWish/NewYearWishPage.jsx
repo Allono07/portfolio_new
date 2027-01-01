@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { wishData } from './wishData.js';
 import './newYearWish.css';
 
@@ -28,6 +29,10 @@ function PhotoImage({ photo }) {
 }
 
 export default function NewYearWishPage() {
+  const location = useLocation();
+  const queryName = new URLSearchParams(location.search).get('name');
+  const pathName = location.pathname.startsWith('/newyear=') ? location.pathname.slice('/newyear='.length) : '';
+  const displayName = queryName || pathName || wishData.name;
   const [active, setActive] = useState(null);
   const [celebrating, setCelebrating] = useState(false);
   useEffect(() => {
@@ -38,7 +43,7 @@ export default function NewYearWishPage() {
   const cycle = (step) => setActive((current) => (current + step + wishData.photos.length) % wishData.photos.length);
   return <main className={`nyw-page${celebrating ? ' is-celebrating' : ''}`}>
     <div className="nyw-wrap">
-      <header className="nyw-hero"><div className="nyw-year">A little note for {wishData.year}</div><span className="nyw-heart" aria-hidden="true">♥</span><p className="nyw-eyebrow">To my favorite person</p><h1>Happy New Year,<br /><em>{wishData.name}</em></h1><p className="nyw-subtitle">{wishData.subtitle}</p><button className="nyw-button" onClick={() => setCelebrating(true)}>Celebrate us <span aria-hidden="true">♡</span></button></header>
+      <header className="nyw-hero"><div className="nyw-year">A little note for {wishData.year}</div><span className="nyw-heart" aria-hidden="true">♥</span><p className="nyw-eyebrow">A little New Year note</p><h1>Happy New Year,<br /><em>{displayName}</em></h1><p className="nyw-subtitle">{wishData.subtitle}</p><button className="nyw-button" onClick={() => setCelebrating(true)}>Celebrate <span aria-hidden="true">♡</span></button></header>
       <section className="nyw-memories"><div className="nyw-section-title"><p className="nyw-eyebrow">Little pieces of us</p><h2>Memories I’m taking with me</h2></div><div className="nyw-grid">{wishData.photos.map((photo, index) => <button className="nyw-tile" key={photo.id} onClick={() => setActive(index)} aria-label={`View memory: ${photo.caption}`}><PhotoImage photo={photo} /><span className="nyw-tile-caption"><strong>{photo.caption}</strong><small>{photo.date}</small></span></button>)}</div></section>
       <section className="nyw-letter"><span className="nyw-letter-mark" aria-hidden="true">“</span><p className="nyw-eyebrow">For the year ahead</p><h2>{wishData.headline}</h2>{wishData.letter.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<p className="nyw-signature">{wishData.signature} <span>♥</span></p></section>
       <footer className="nyw-footer">Made with love, for you <span>♡</span></footer>

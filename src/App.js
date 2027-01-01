@@ -77,7 +77,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={location.hostname === 'nikita.allenthomson.com' ? <Suspense fallback={<PageFallback />}><NewYearWishPage /></Suspense> : <Suspense fallback={<PageFallback />}><HomePage /></Suspense>} />
-      <Route path="newyear" element={<Suspense fallback={<PageFallback />}><NewYearWishPage /></Suspense>} />
+      <Route path="/newyear=:name" element={<Suspense fallback={<PageFallback />}><NewYearWishPage /></Suspense>} />
       <Route path="shop" element={<Suspense fallback={<PageFallback />}><ShopPage /></Suspense>} />
       <Route path="shop/oxford" element={<Suspense fallback={<PageFallback />}><ShopPage /></Suspense>} />
       <Route path="instagram" element={<Suspense fallback={<PageFallback />}><OrbitReel /></Suspense>} />
