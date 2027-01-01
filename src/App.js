@@ -17,6 +17,7 @@ const ForumTopicPage = lazy(() => import('./pages/ForumTopicPage.js'));
 const AboutPage = lazy(() => import('./pages/AboutPage.js'));
 const ContactPage = lazy(() => import('./pages/ContactPage.js'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.js'));
+const NewYearWishPage = lazy(() => import('./pages/NewYearWish/NewYearWishPage.jsx'));
 
 // Loading fallback component
 function PageFallback() {
@@ -75,11 +76,12 @@ export default function App() {
 
   return (
     <Routes>
+      <Route path="/" element={location.hostname === 'nikita.allenthomson.com' ? <Suspense fallback={<PageFallback />}><NewYearWishPage /></Suspense> : <Suspense fallback={<PageFallback />}><HomePage /></Suspense>} />
+      <Route path="newyear" element={<Suspense fallback={<PageFallback />}><NewYearWishPage /></Suspense>} />
       <Route path="shop" element={<Suspense fallback={<PageFallback />}><ShopPage /></Suspense>} />
       <Route path="shop/oxford" element={<Suspense fallback={<PageFallback />}><ShopPage /></Suspense>} />
       <Route path="instagram" element={<Suspense fallback={<PageFallback />}><OrbitReel /></Suspense>} />
       <Route element={<CinematicShell />}>
-        <Route index element={<HomePage />} />
         <Route path="portfolio" element={<Suspense fallback={<PageFallback />}><PortfolioPage /></Suspense>} />
         <Route path="forum" element={<Suspense fallback={<PageFallback />}><ForumPage /></Suspense>} />
         <Route path="forum/:topicId" element={<Suspense fallback={<PageFallback />}><ForumTopicPage /></Suspense>} />

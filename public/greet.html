@@ -59,9 +59,9 @@ const DEFAULT = ['May the year ahead bring you new reasons to smile,',
   'the courage to follow what matters, and a little more magic in the everyday.',
   'Wishing you bright beginnings and beautiful surprises, wherever the year leads.'];
 
-const host = location.hostname, suffix = '.allenthomson.com';
+const pathName = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '');
 let raw = new URLSearchParams(location.search).get('name') ||
-  (host.endsWith(suffix) && !host.startsWith('www.') ? host.split('.')[0] : '');
+  (pathName && pathName !== 'greet.html' ? pathName : '');
 const name = raw.replace(/-+/g,' ').trim().replace(/\b\w/g, c => c.toUpperCase()) || 'Friend';
 
 const $ = id => document.getElementById(id);
